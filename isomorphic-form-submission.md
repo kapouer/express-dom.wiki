@@ -30,6 +30,10 @@ Where application-bound code is defined
     $(document).on('submit', function(e) {
       e.preventDefault();
       var form = e.target;
+      if (!validateForm(form)) {
+        // some inputs were badly formatted, do not submit
+        return history.pushState(null, null, "?status=400");
+      }
       fetch(form.action, {
         method: 'post',
         body: new FormData(form)
@@ -51,7 +55,13 @@ POST /api/auth + formData
 2. referer page is opened with express-dom or jsdom hosting a "server document" with "server code" doing the following
 3. the <form> that has the action /api/auth is filled with formData and submitted,
   triggering the "client script mode" handler described above (a.k.a. the application code)
-4. end of submission: plugin waits for either of these to happen: all xhr requests are done or sdocument location state changes
+4. end of submission, plugin waits for these different outcomes:
+   a. all xhr requests are done, document.location is the same
+   b. history is changed (pushState or replaceState)
+   c. document.location is changed directly
 5. server code acquires new cookies that were set between opening of page and end of submission,
    or if possible only those cookies that were obtained by in xhr responses.
-6. finally the server sends a 301 Location: the url of the current sdocument location state with Set-Cookies: acquired cookies
+6. finally the server sends the cookies using Set-Cookie header, according to the outcomes:
+   a. 200 and the serialized html content of the sdocument
+   b. same as a - ideally it would be preferable to do a 303-redirect and then reply to it with the content of the current sdocument, not loading a new sdocument, but it poses more problems for very little advantage.
+   c. 303 (or 302 for http 1.0 compat) with Location the new sdocument location
