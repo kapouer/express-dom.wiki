@@ -50,11 +50,11 @@ events
 ------
 
 * when the url of the document changes
-  -> if document has not been built, build it
-  -> if it has already been built, update it
-  -> merge data into it (if any)
+    - if document has not been built, build it
+    - if it has already been built, update it
+    - merge data into it (if any)
 * when the document DOM is ready on a real browser
-  -> initialize UI
+    - initialize UI
 
 
 
