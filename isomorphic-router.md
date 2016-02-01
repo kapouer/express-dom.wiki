@@ -53,9 +53,8 @@ events
     - if document has not been built, build it
     - if it has already been built, update it
     - merge data into it (if any)
-* when the document DOM is ready on a real browser (DOMContentReady && !document.hidden)
-    - initialize UI
-
+* when the document DOM is ready on a real browser (DOMContentReady)
+    - if (document.visibilityState != 'prerender') initialize UI
 
 
 
