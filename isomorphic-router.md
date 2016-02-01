@@ -58,7 +58,7 @@ events
 
 Notes:
 * web components initialization is considered to be a UI thing
-* for better compatibility, `if (document.hidden == false) initUI();` is a better, less optimal, check
+* `if (document.hidden == false) initUI();` is a more compatible but less optimal test
 
 
 
