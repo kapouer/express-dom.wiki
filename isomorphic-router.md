@@ -53,9 +53,10 @@ events
     - if document has not been built, build it
     - if it has already been built, update it
     - merge data into it (if any)
-* when the document DOM is ready on a real browser (DOMContentReady)
+* when the document DOM is ready on a real browser (DOMContentLoaded)
     - if (document.visibilityState != 'prerender') initialize UI
 
+Note that web components initialization is considered to be a UI thing.
 
 
 
