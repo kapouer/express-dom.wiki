@@ -60,6 +60,16 @@ Notes:
 * web components initialization is considered to be a UI thing
 * `if (document.hidden == false) initUI();` is a more compatible but less optimal test
 
+Problems:
+1. DOMContentLoaded, popstate events are not consistent across browsers
+2. UI initialization cannot be triggered (if only for debugging) once the listener has decided not to continue
+
+Solution:
+Specialized events ?
+- one event for page creation (out of nothing but the application skeleton)
+- one event for page update (when location has changed, but not pathname)
+- one event for page render (when page is shown to someone)
+
 
 
 
