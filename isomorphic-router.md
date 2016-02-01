@@ -16,9 +16,9 @@ to manage non-existent pages, temporary or permanent redirections.
 building a page
 ---------------
 
-## Initial "blank" state
+### Initial "blank" state
 
-## Merging data into page
+### Merging data into page
 
-## Rendering page
+### Rendering page
 
