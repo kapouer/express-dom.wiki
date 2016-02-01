@@ -49,12 +49,16 @@ In particular, browsers not supporting web components could receive that page as
 events
 ------
 
-* when the url of the document changes
+* when the url of the document changes (popstate)
     - if document has not been built, build it
     - if it has already been built, update it
     - merge data into it (if any)
-* when the document DOM is ready on a real browser
+* when the document DOM is ready on a real browser (DOMContentReady && !document.hidden)
     - initialize UI
+
+
+
+
 
 
 
