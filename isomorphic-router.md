@@ -16,9 +16,18 @@ to manage non-existent pages, temporary or permanent redirections.
 building a page
 ---------------
 
-### Initial "blank" state
+### Initial common "blank" state
+
+A "blank" web page serves as the "common empty template" that will be the start of any other page
+built by the application.
+That common page is a standard html page, so it's up to the developer to add scripts or markup.
+One of those scripts need to check `document.location`, possibly request the API, then
+decide to load and insert html templates in several places, or redirect (using document.location)
+to another location.
 
 ### Merging data into page
+
+
 
 ### Rendering page
 
