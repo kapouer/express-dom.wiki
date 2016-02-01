@@ -20,14 +20,27 @@ building a page
 
 A "blank" web page serves as the "common empty template" that will be the start of any other page
 built by the application.
+
 That common page is a standard html page, so it's up to the developer to add scripts or markup.
+
 One of those scripts need to check `document.location`, possibly request the API, then
 decide to load and insert html templates in several places, or redirect (using document.location)
 to another location.
 
-### Merging data into page
+Then more data can be merged into the page by doing more API calls...
 
+### Merged page
 
+Once all remote data (html, json, ...) is fetched and processed, the page is considered to be in a merged state.
+Client-side code has not yet setup listeners, nor initialized ui in general.
+
+At that point it is ready to be distributed as if it was a static page to web browsers.
+
+In particular, browsers supporting web components can receive that page immediately.
 
 ### Rendering page
 
+When loaded on a browser with a viewport (not a server-hosted browser like jsdom or express-dom),
+client-side code can start initializing the UI portion of its code.
+
+In particular, browsers not supporting web components could receive that page as a static page.
