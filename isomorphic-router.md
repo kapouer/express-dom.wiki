@@ -44,3 +44,17 @@ When loaded on a browser with a viewport (not a server-hosted browser like jsdom
 client-side code can start initializing the UI portion of its code.
 
 In particular, browsers not supporting web components could receive that page as a static page.
+
+
+events
+------
+
+* when the url of the document changes
+  -> if document has not been built, build it
+  -> if it has already been built, update it
+  -> merge data into it (if any)
+* when the document DOM is ready on a real browser
+  -> initialize UI
+
+
+
