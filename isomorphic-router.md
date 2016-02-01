@@ -56,7 +56,9 @@ events
 * when the document DOM is ready on a real browser (DOMContentLoaded)
     - if (document.visibilityState != 'prerender') initialize UI
 
-Note that web components initialization is considered to be a UI thing.
+Notes:
+* web components initialization is considered to be a UI thing
+* for better compatibility, `if (document.hidden == false) initUI();` is a better, less optimal, check
 
 
 
