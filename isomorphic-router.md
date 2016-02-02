@@ -67,11 +67,27 @@ Problems:
 
 Solution:
 Specialized events ?
-- one event for page creation (out of nothing but the application skeleton)
+- one event for page creation (out of nothing but the application skeleton)  
+  called unless the page was serialized once before
 - one event for page update (when location has changed, but not pathname)
-- one event for page render (when page is shown to someone)
+- one event for page render (when page is shown to someone)  
+  called after page creation, unless the page has no viewport.
+
+Meaning we can have in debug mode (no server-side rendering):
+- create
+- render
+
+And usually 'create' happens in the server-hosted document, and 'render' in the client document.
+
+Problem:
+
+It's not guaranteed 'render' event happens after all listeners of 'create' are done.
+This is problematic when all the page is created and rendered on client.
+
+Solution:
+
+Use Promise-based listeners ?
 
 
-
-
+ 
 
