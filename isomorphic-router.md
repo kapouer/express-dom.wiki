@@ -61,6 +61,7 @@ Notes:
 * `if (document.hidden == false) initUI();` is a more compatible but less optimal test
 
 Problems:
+
 1. DOMContentLoaded, popstate events are not consistent across browsers
 2. UI initialization cannot be triggered (if only for debugging) once the listener has decided not to continue
 
