@@ -63,5 +63,5 @@ POST /api/auth + formData
    or if possible only those cookies that were obtained by in xhr responses.
 6. finally the server sends the cookies using Set-Cookie header, according to the outcomes:
     41. 200 and the serialized html content of the sdocument
-    42. same as first case - ideally it would be preferable to do a 303-redirect and then reply to it with the content of the current sdocument, not loading a new sdocument, but it poses more problems for very little advantage.
+    42. same as first case - ideally it would be preferable to do a 303-redirect and then reply to it with the content of the current sdocument, not loading a new sdocument, but it poses more problems (it's difficult to track history changes through push/replaceState) for very little advantage.
     43. 303 (or 302 for http 1.0 compat) with Location the new sdocument location
